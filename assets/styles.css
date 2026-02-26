@@ -1,0 +1,293 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    box-sizing: border-box;
+}
+
+html, body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    font-family:'Prompt', sans-serif;
+    background: radial-gradient(circle at top, #0f2027, #000814);
+    color:white;
+    text-align:center;
+
+    /* ป้องกัน scroll แนวนอน */
+    overflow-x:hidden;
+}
+
+/* รองรับ iPhone Safe Area */
+body{
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls{
+    margin:20px auto;
+    padding:0 10px;
+}
+
+input{
+    width:70px;
+    padding:8px;
+    margin:5px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background:#0b1f33;
+    color:white;
+    font-size:16px; /* ป้องกัน zoom auto บน iOS */
+}
+
+button{
+    padding:10px 20px;
+    background:#00f5d4;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s ease;
+}
+
+button:hover{
+    background:#00c9aa;
+    transform:scale(1.05);
+}
+
+
+
+/* =========================
+   CANVAS (Responsive จริง)
+========================= */
+
+canvas{
+    display:block;
+    margin:20px auto;
+
+    width:95vw;
+    height:60vh;
+
+    max-width:1400px;
+    max-height:700px;
+
+    min-height:320px;
+
+    background:linear-gradient(180deg,#0a192f,#000814);
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,255,255,0.25);
+}
+
+
+
+/* =========================
+   FORMULA BOX
+========================= */
+
+.formula-box{
+    margin:20px auto;
+    padding:25px;
+    width:92%;
+    max-width:800px;
+    background:#0b1f33;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,229,255,0.35);
+}
+
+
+
+/* =========================
+   EXTRA PANEL
+========================= */
+
+.extra-panel{
+    margin:25px auto;
+    padding:15px;
+    width:92%;
+    max-width:800px;
+    background:#102a43;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,255,255,0.25);
+}
+
+.panel-header{
+    cursor:pointer;
+    font-weight:bold;
+    font-size:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    border-radius:10px;
+    background:rgba(0,255,255,0.08);
+    transition:0.3s;
+}
+
+.panel-header:hover{
+    background:rgba(0,255,255,0.18);
+}
+
+.panel-content{
+    margin-top:15px;
+    padding:15px;
+    background:rgba(0,0,0,0.25);
+    border-radius:15px;
+    animation:fadeIn 0.4s ease;
+}
+
+
+
+/* =========================
+   RESULT TEXT
+========================= */
+
+#extraResult{
+    margin-top:15px;
+    font-size:18px;
+    color:#00f5d4;
+    font-weight:bold;
+}
+
+
+
+/* =========================
+   FLOATING BUTTONS
+========================= */
+
+.floating-icons{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+    z-index:1000;
+
+    /* รองรับ iPhone safe area */
+    bottom:calc(20px + env(safe-area-inset-bottom));
+}
+
+.float-btn{
+    width:55px;
+    height:55px;
+    background:#00f5d4;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(0,255,255,0.6);
+    transition:0.3s ease;
+}
+
+.float-btn:hover{
+    transform:scale(1.15);
+}
+
+
+
+/* =========================
+   POPUP
+========================= */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    animation:fadeIn 0.3s ease;
+    padding:15px;
+}
+
+.popup-box{
+    background:#0b1f33;
+    padding:30px;
+    border-radius:25px;
+    width:100%;
+    max-width:650px;
+    position:relative;
+    box-shadow:0 0 35px rgba(0,255,255,0.5);
+    animation:slideUp 0.4s ease;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    cursor:pointer;
+    font-size:22px;
+}
+
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes slideUp{
+    from{transform:translateY(40px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+
+
+/* =========================
+   MOBILE OPTIMIZATION
+========================= */
+
+@media (max-width:768px){
+
+    canvas{
+        height:55vh;
+        min-height:280px;
+    }
+
+    .formula-box,
+    .extra-panel{
+        width:95%;
+    }
+
+    input{
+        width:60px;
+    }
+
+    .float-btn{
+        width:50px;
+        height:50px;
+        font-size:20px;
+    }
+    .floating-credit{
+    position:fixed;
+    left:20px;
+    bottom:20px;
+    font-size:13px;
+    color:#00f5d4;
+    opacity:0.7;
+    z-index:999;
+
+    bottom:calc(20px + env(safe-area-inset-bottom));
+}
+
+.floating-credit:hover{
+    opacity:1;
+}
+}

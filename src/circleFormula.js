@@ -1,0 +1,31 @@
+function toGeneralForm(h,k,r){
+    const A = -2*h;
+    const B = -2*k;
+    const C = h*h + k*k - r*r;
+    return {A,B,C};
+}
+
+function radiusFromGeneral(A,B,C){
+    const value = (A*A)/4 + (B*B)/4 - C;
+    if(value < 0) return 0;
+    return Math.sqrt(value);
+}
+
+function updateCircleFormula(h,k,r){
+
+    const g = toGeneralForm(h,k,r);
+    const calcR = radiusFromGeneral(g.A,g.B,g.C);
+
+    document.getElementById("standardForm").innerHTML =
+        `\\[(x-${h})^2+(y-${k})^2=${r*r}\\]`;
+
+    document.getElementById("generalForm").innerHTML =
+        `\\[x^2+y^2${g.A>=0?"+":""}${g.A}x${g.B>=0?"+":""}${g.B}y${g.C>=0?"+":""}${g.C}=0\\]`;
+
+    document.getElementById("radiusCalc").innerHTML =
+        `\\[r=\\sqrt{(A/2)^2+(B/2)^2-C}=${calcR.toFixed(2)}\\]`;
+
+    if(window.MathJax){
+        MathJax.typesetPromise();
+    }
+}

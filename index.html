@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circle Lab</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Polyfill สำหรับ Safari เก่า -->
+<script src="https://cdn.jsdelivr.net/npm/core-js-bundle/minified.js"></script>
+
+<!-- MathJax -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)'], ['$', '$']] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+
+</head>
+<body>
+
+<h1>กราฟวงกลม</h1>
+
+<div class="controls">
+    h: <input type="number" id="h" value="0">
+    k: <input type="number" id="k" value="0">
+    r: <input type="number" id="r" value="3" min="1">
+    <button id="updateBtn">อัปเดต</button>
+</div>
+
+<!-- ===== สมการ ===== -->
+<div class="formula-box">
+    <h2>สมการวงกลม</h2>
+
+    <p><strong>รูปแบบมาตรฐาน:</strong></p>
+    <div id="standardForm"></div>
+
+    <p><strong>รูปแบบทั่วไป:</strong></p>
+    <div id="generalForm"></div>
+
+    <p><strong>การหารัศมีจากสูตรทั่วไป:</strong></p>
+    <div id="radiusCalc"></div>
+</div>
+
+<!-- ===== พื้นที่คำนวณเพิ่มเติม ===== -->
+<div class="extra-panel">
+
+    <div class="panel-header" id="panelToggle">
+        <span>📘 พื้นที่คำนวณเพิ่มเติม</span>
+        <span id="toggleIcon">▼</span>
+    </div>
+
+    <div id="panelContent" class="panel-content" style="display:none;">
+
+        <h3>คำนวณจากรูปแบบทั่วไป</h3>
+        <p>\( x^2 + y^2 + Ax + By + C = 0 \)</p>
+
+        <div>
+            A: <input type="number" id="inputA" value="0">
+            B: <input type="number" id="inputB" value="0">
+            C: <input type="number" id="inputC" value="0">
+        </div>
+
+        <button id="calcBtn">คำนวณรัศมี</button>
+
+        <div id="extraResult"></div>
+
+    </div>
+</div>
+
+<!-- ===== กราฟ ===== -->
+<canvas id="mainGraph" width="900" height="450"></canvas>
+
+<h2>ส่วนประกอบของวงกลม</h2>
+
+<canvas id="subGraph" width="500" height="400"></canvas>
+
+<!-- ===== Floating Icons ===== -->
+<div class="floating-icons">
+    <div class="float-btn" data-type="theory" title="ทฤษฎี">📘</div>
+    <div class="float-btn" data-type="formula" title="สูตร">🧮</div>
+    <div class="float-btn" data-type="example" title="ตัวอย่าง">📊</div>
+</div>
+
+<!-- ===== Popup ===== -->
+<div id="popupOverlay" class="popup-overlay">
+    <div class="popup-box">
+        <span class="close-btn" id="closePopup">✖</span>
+        <div id="popupContent"></div>
+    </div>
+</div>
+
+<!-- ===== โหลดไฟล์ JS (ใช้ defer ทุกไฟล์) ===== -->
+<script src="src/circleFormula.js" defer></script>
+<script src="src/mainGraph.js" defer></script>
+<script src="src/subGraph.js" defer></script>
+<script src="src/extraPanel.js" defer></script>
+<script src="src/floatingContent.js" defer></script>
+<script src="src/app.js" defer></script>
+
+<div class="floating-credit">
+    © 2026 | เพื่อเป็นสื่อการเรียนรู้
+    By ณัฏฐากร แก้วไพรวัลย์ 
+</div>
+
+</body>
+</html>
