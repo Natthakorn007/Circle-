@@ -3,7 +3,7 @@
 ========================= */
 
 *{
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
 html, body{
@@ -14,12 +14,9 @@ html, body{
     background: radial-gradient(circle at top, #0f2027, #000814);
     color:white;
     text-align:center;
-
-    /* ป้องกัน scroll แนวนอน */
     overflow-x:hidden;
 }
 
-/* รองรับ iPhone Safe Area */
 body{
     padding-bottom: env(safe-area-inset-bottom);
 }
@@ -44,7 +41,7 @@ input{
     outline:none;
     background:#0b1f33;
     color:white;
-    font-size:16px; /* ป้องกัน zoom auto บน iOS */
+    font-size:16px;
 }
 
 button{
@@ -65,21 +62,17 @@ button:hover{
 
 
 /* =========================
-   CANVAS (Responsive จริง)
+   CANVAS
 ========================= */
 
 canvas{
     display:block;
     margin:20px auto;
-
     width:95vw;
     height:60vh;
-
     max-width:1400px;
     max-height:700px;
-
     min-height:320px;
-
     background:linear-gradient(180deg,#0a192f,#000814);
     border-radius:20px;
     box-shadow:0 0 25px rgba(0,255,255,0.25);
@@ -115,6 +108,8 @@ canvas{
     background:#102a43;
     border-radius:20px;
     box-shadow:0 0 20px rgba(0,255,255,0.25);
+    position:relative;
+    z-index:1;
 }
 
 .panel-header{
@@ -145,36 +140,17 @@ canvas{
 
 
 /* =========================
-   RESULT TEXT
-========================= */
-
-#extraResult{
-    margin-top:15px;
-    font-size:18px;
-    color:#00f5d4;
-    font-weight:bold;
-}
-
-
-
-/* =========================
    FLOATING BUTTONS
 ========================= */
 
 .floating-icons{
     position:fixed;
-
     right:20px;
-    bottom:20px;
-
+    bottom:calc(20px + env(safe-area-inset-bottom));
     display:flex;
     flex-direction:column;
     gap:15px;
-
-    z-index:1000;
-
-    /* รองรับ iPhone safe area */
-    bottom:calc(20px + env(safe-area-inset-bottom));
+    z-index:1500;
 }
 
 .float-btn{
@@ -198,19 +174,26 @@ canvas{
 
 
 /* =========================
-   POPUP
+   POPUP (แก้สมบูรณ์)
 ========================= */
 
+/* Popup Overlay */
 .popup-overlay{
     position:fixed;
     inset:0;
     background:rgba(0,0,0,0.85);
-    display:none;
+    display:flex;
     justify-content:center;
     align-items:center;
-    z-index:2000;
-    animation:fadeIn 0.3s ease;
-    padding:15px;
+    opacity:0;
+    pointer-events:none;
+    transition:0.3s;
+    z-index:3000;
+}
+
+.popup-overlay.active{
+    opacity:1;
+    pointer-events:auto;
 }
 
 .popup-box{
@@ -221,7 +204,12 @@ canvas{
     max-width:650px;
     position:relative;
     box-shadow:0 0 35px rgba(0,255,255,0.5);
-    animation:slideUp 0.4s ease;
+    transform:translateY(40px);
+    transition:transform 0.3s ease;
+}
+
+.popup-overlay.active .popup-box{
+    transform:translateY(0);
 }
 
 .close-btn{
@@ -235,6 +223,40 @@ canvas{
 
 
 /* =========================
+   CREDIT
+========================= */
+
+.floating-credit{
+    position:fixed;
+    left:20px;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    font-size:13px;
+    color:#00f5d4;
+    opacity:0.7;
+    z-index:1000;
+}
+
+footer{
+    width: 100%;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 50px;
+
+    background: linear-gradient(to right, #001f2f, #002b3f);
+    color: #00e0c6;
+
+    font-size: 14px;
+}
+.site-footer{
+    text-align:center;
+    padding:25px 10px;
+    background:#111;
+    color:#aaa;
+    font-size:14px;
+    margin-top:60px;
+}
+
+/* =========================
    ANIMATIONS
 ========================= */
 
@@ -243,15 +265,10 @@ canvas{
     to{opacity:1;}
 }
 
-@keyframes slideUp{
-    from{transform:translateY(40px);opacity:0;}
-    to{transform:translateY(0);opacity:1;}
-}
-
 
 
 /* =========================
-   MOBILE OPTIMIZATION
+   MOBILE
 ========================= */
 
 @media (max-width:768px){
@@ -275,19 +292,12 @@ canvas{
         height:50px;
         font-size:20px;
     }
-    .floating-credit{
-    position:fixed;
-    left:20px;
-    bottom:20px;
-    font-size:13px;
-    color:#00f5d4;
-    opacity:0.7;
-    z-index:999;
-
-    bottom:calc(20px + env(safe-area-inset-bottom));
+    .hidden {
+    display: none;
 }
 
-.floating-credit:hover{
-    opacity:1;
+.panel-header {
+    cursor: pointer;
 }
+
 }

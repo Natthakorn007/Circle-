@@ -34,7 +34,6 @@ function updateCircleFormula(h,k,r){
     }
 }
 
-
 // =================================
 // ระบบอัปเดตหลัก
 // =================================
@@ -51,39 +50,53 @@ function update(){
     updateCircleFormula(h,k,r);
 }
 
-update();
+// =================================
+// เริ่มทำงานเมื่อโหลดหน้าเสร็จ
+// =================================
+
 document.addEventListener("DOMContentLoaded", function(){
 
+    // โหลดค่าครั้งแรก
+    update();
+
+    // ปุ่มอัปเดตกราฟหลัก
     const updateBtn = document.getElementById("updateBtn");
     if(updateBtn){
         updateBtn.addEventListener("click", update);
     }
 
-    const toggle = document.getElementById("panelToggle");
-    if(toggle){
-        toggle.addEventListener("click", togglePanel);
-    }
-
+    // ปุ่มคำนวณจาก A B C
     const calcBtn = document.getElementById("calcBtn");
-    if(calcBtn){
-        calcBtn.addEventListener("click", calculateFromGeneral);
+    if(calcBtn && typeof calculateCenter === "function"){
+        calcBtn.addEventListener("click", calculateCenter);
     }
 
+    // Floating buttons
     const floatBtns = document.querySelectorAll(".float-btn");
     floatBtns.forEach(btn=>{
         btn.addEventListener("click", function(){
-            openPopup(this.dataset.type);
+            if(typeof openPopup === "function"){
+                openPopup(this.dataset.type);
+            }
         });
     });
 
     const overlay = document.getElementById("popupOverlay");
     if(overlay){
-        overlay.addEventListener("click", closePopup);
+        overlay.addEventListener("click", function(){
+            if(typeof closePopup === "function"){
+                closePopup();
+            }
+        });
     }
 
     const closeBtn = document.getElementById("closePopup");
     if(closeBtn){
-        closeBtn.addEventListener("click", closePopup);
+        closeBtn.addEventListener("click", function(){
+            if(typeof closePopup === "function"){
+                closePopup();
+            }
+        });
     }
 
 });
